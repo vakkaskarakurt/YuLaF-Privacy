@@ -53,12 +53,12 @@ This data:
 
 YuLaF requests the minimum permissions required to function:
 
-| Permission                           | Purpose                                                                                                      |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `activeTab`                          | Temporarily reads video titles and channel names on the active YouTube tab for real-time language detection. |
-| `storage`                            | Saves user preferences locally so settings persist between sessions.                                         |
-| `tabs`                               | Updates the extension badge to show filter status.                                                           |
-| `host_permissions` (`*.youtube.com`) | Restricts extension operation exclusively to YouTube domains.                                                |
+| Permission                           | Purpose                                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `activeTab`                          | Temporarily reads video titles and channel names on the active YouTube tab for real-time language detection.                         |
+| `storage`                            | Saves user preferences locally so settings persist between sessions.                                                                 |
+| `tabs`                               | Reads the address of your YouTube tabs, to know which kind of YouTube page you are on and to find those tabs for the Alt+Y shortcut. |
+| `host_permissions` (`*.youtube.com`) | Restricts extension operation exclusively to YouTube domains.                                                                        |
 
 No permission is used to collect, store, or transmit personal user data.
 
@@ -75,7 +75,7 @@ original title rather than the translation YouTube shows for your locale.
 Filtering on the translated title would report the language of your interface
 instead of the language of the video.
 
-That request carries the video's public ID and nothing else — no identifier
+That request carries the video's public ID and nothing else: no identifier
 for you, no settings, no history. It goes to the same site whose page you are
 already on, which already knows you are looking at that video.
 
@@ -128,7 +128,7 @@ Users will be notified of significant changes through:
 
 For questions or concerns regarding this privacy policy:
 
-- **Chrome Web Store Support**: Use the "Support" tab on the extension listing
+- **GitHub Issues**: https://github.com/vakkaskarakurt/YuLaF-Privacy/issues
 
 ---
 
@@ -156,11 +156,10 @@ Users have full control over their data:
 
 ## 12. Intellectual Property
 
-YuLaF is proprietary software. All rights reserved.  
-See the [LICENSE](LICENSE) file for terms of use.
+YuLaF is proprietary software. All rights reserved.
 
 ---
 
 **YuLaF is committed to user privacy, transparency, and local-only processing.**
 
-**Last Updated:** December 16, 2026
+**Last Updated:** December 18, 2026

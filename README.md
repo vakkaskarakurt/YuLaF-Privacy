@@ -33,7 +33,7 @@ We believe privacy is a fundamental right. That's why we've designed YuLaF with 
 
 - **Chrome Web Store**: [Install YuLaF](https://chromewebstore.google.com/detail/yulaf-youtube-language-fi/ejfoldoabjeidjdddhomeaojicaemdpm)
 - **Official Website**: Chrome Web Store listing page
-- **Support**: Use the Chrome Web Store support tab
+- **Support**: [GitHub Issues](https://github.com/vakkaskarakurt/YuLaF-Privacy/issues)
 
 ---
 
@@ -51,7 +51,7 @@ We believe privacy is a fundamental right. That's why we've designed YuLaF with 
 |------------|----------------|
 | `activeTab` | To read video titles on YouTube for language detection |
 | `storage` | To save your language preferences locally |
-| `tabs` | To update the extension badge (ON/OFF indicator) |
+| `tabs` | To know which kind of YouTube page you are on, and to find your YouTube tabs for the Alt+Y shortcut |
 | `*.youtube.com` | To operate only on YouTube pages |
 
 ### Does YuLaF use analytics or tracking?
@@ -72,7 +72,7 @@ If you have questions or concerns about privacy:
 - **GitHub Issues**: [Open a Privacy Issue](https://github.com/vakkaskarakurt/YuLaF-Privacy/issues)
 
 ### General Support
-- **Chrome Web Store**: Use the support tab on the [extension listing](https://chromewebstore.google.com/detail/yulaf-youtube-language-fi/ejfoldoabjeidjdddhomeaojicaemdpm)
+- **GitHub Issues**: [Open an issue](https://github.com/vakkaskarakurt/YuLaF-Privacy/issues)
 
 ### Report Privacy Violations
 If you believe YuLaF is violating its privacy policy:
