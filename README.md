@@ -43,7 +43,7 @@ We believe privacy is a fundamental right. That's why we've designed YuLaF with 
 **No.** YuLaF only reads video titles and channel names on YouTube to detect language. It does not track or store your browsing history.
 
 ### Is my data sent to external servers?
-**No.** All language detection happens locally on your device using Chrome's built-in APIs. No data is transmitted to external servers.
+**No.** Language detection runs on your device, with a language model that ships inside the extension. The only request YuLaF makes goes to YouTube itself, for each video's original title, and it carries nothing but the video's public ID.
 
 ### What permissions does YuLaF need and why?
 
@@ -53,7 +53,6 @@ We believe privacy is a fundamental right. That's why we've designed YuLaF with 
 | `storage` | To save your language preferences locally |
 | `tabs` | To update the extension badge (ON/OFF indicator) |
 | `*.youtube.com` | To operate only on YouTube pages |
-| `img.shields.io` | To display Chrome Web Store stats on welcome page |
 
 ### Does YuLaF use analytics or tracking?
 **No.** We don't use Google Analytics, tracking pixels, or any analytics service. Zero tracking.
@@ -94,7 +93,7 @@ This privacy policy may be updated to reflect changes in:
 - Changelog in repository commits
 - Chrome Web Store update notes (for major changes)
 
-**Last Updated:** December 25, 2025
+**Last Updated:** December 18, 2026
 
 ---
 
@@ -104,7 +103,7 @@ We take security seriously:
 
 - **Regular Security Audits** - We review code for security vulnerabilities
 - **Minimal Attack Surface** - Only essential permissions requested
-- **No External Dependencies** - Core functionality uses only Chrome APIs
+- **No Outside Services** - Language detection uses a model bundled with the extension, not an online service
 - **Secure Storage** - Settings stored using Chrome's official Storage API
 
 ---

@@ -1,349 +1,166 @@
 # Privacy Policy for YuLaF – YouTube Language Filter
 
-**Effective Date:** December 25, 2025
-
----
+**Effective Date:** December 18, 2026
 
 ## 1. Overview
 
 YuLaF – YouTube Language Filter is a Chrome extension designed to filter YouTube videos and channels based on the user's selected languages.
 
-**The extension operates entirely locally on the user's device.**
-
+The extension operates entirely locally on the user's device.  
 **No user data is collected, stored externally, or transmitted to any server.**
 
 ---
 
 ## 2. Data Collection
 
-YuLaF does **NOT** collect, process, or transmit any personal or sensitive user data.
+YuLaF does **not** collect, process, or transmit any personal or sensitive user data.
 
-### Specifically, the extension does NOT collect:
+Specifically, the extension does **not** collect:
 
-- ❌ Personally identifiable information (name, email address, IP address, location)
-- ❌ Browsing history or search queries
-- ❌ YouTube account or authentication data
-- ❌ Usage analytics or tracking data
-- ❌ Viewing habits or watch history
-- ❌ Video preferences or recommendations
-- ❌ Device information or fingerprinting data
+- Personally identifiable information (name, email address, IP address, location)
+- Browsing history or search queries
+- YouTube account or authentication data
+- Usage analytics or tracking data
 
 ---
 
 ## 3. Local Storage
 
-YuLaF uses the Chrome Storage API (`chrome.storage.sync`) to store extension settings **locally on the user's device**.
+YuLaF keeps its data in the browser's extension storage (`chrome.storage`), on your device.
 
-### What is stored:
+Settings, in `chrome.storage.sync` (Chrome copies these to your other devices if Chrome sync is on):
 
-- Selected language preferences (e.g., English, Spanish, Turkish)
-- Extension enabled/disabled status
-- Filter configuration options (Strict Mode on/off)
-- Sort preference (popularity or alphabetical)
+- Your languages, whether YuLaF is on, the pages it filters, what it does when it isn't sure, and the comment filter
 
-### Important notes about stored data:
+On this device only, in `chrome.storage.local`:
 
-✅ **Remains only on your device** (or synced via Chrome sync if you have Chrome sync enabled)  
-✅ **Never shared with external parties**  
-✅ **Automatically removed** when the extension is uninstalled  
-✅ **No cloud servers** - we don't have servers to store your data  
-✅ **You control it** - change or delete settings anytime through the extension  
+- How many videos YuLaF has hidden, and the keyboard shortcut you chose
+- The IDs of the videos, channels and comments it hid, up to 10,000, so the same video is not counted twice
+- The original titles of the videos it looked up, up to 5,000, each kept for 7 days, so it does not ask YouTube again
+- Whether it has shown you its one-time thank-you note
+
+In an incognito window YuLaF writes neither the IDs nor the titles to disk; they last only as long as the page.
+
+This data:
+
+- Stays in your browser, apart from settings copied by Chrome sync
+- Is never shared with anyone
+- Is removed when the extension is uninstalled; "Reset" next to the count in Settings clears the count and the IDs
 
 ---
 
 ## 4. Permissions Usage
 
-YuLaF requests the **minimum permissions** required to function.
+YuLaF requests the minimum permissions required to function:
 
-### Detailed Permission Breakdown:
+| Permission                           | Purpose                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `activeTab`                          | Temporarily reads video titles and channel names on the active YouTube tab for real-time language detection. |
+| `storage`                            | Saves user preferences locally so settings persist between sessions.                                         |
+| `tabs`                               | Updates the extension badge to show filter status.                                                           |
+| `host_permissions` (`*.youtube.com`) | Restricts extension operation exclusively to YouTube domains.                                                |
 
-| Permission | Purpose | What It Does | What It Does NOT Do |
-|------------|---------|--------------|---------------------|
-| `activeTab` | Read video titles on YouTube | Temporarily accesses video titles and channel names on the active tab to detect language | Does NOT access other tabs, browsing history, or personal data |
-| `storage` | Save user preferences | Stores your language preferences locally so they persist between sessions | Does NOT send data to external servers |
-| `tabs` | Update extension badge | Updates the badge icon to show filter status (ON/OFF) | Does NOT access tab content or URLs |
-| `*.youtube.com` | Restrict to YouTube only | Ensures the extension only operates on YouTube domains | Does NOT access other websites |
-| `img.shields.io` | Display extension stats | Retrieves publicly available Chrome Web Store statistics (user count, rating) for display on welcome page only | Does NOT track users or collect personal data |
-
-**No permission is used to collect, store, or transmit personal user data.**
+No permission is used to collect, store, or transmit personal user data.
 
 ---
 
 ## 5. Third-Party Services
 
-YuLaF uses **ONE** third-party service with strict limitations:
+YuLaF uses no third-party services.
 
-### Shields.io API (`https://img.shields.io/chrome-web-store/*`)
+The extension makes one kind of network request, and it goes to YouTube
+itself: for each video card on the page it calls
+`https://www.youtube.com/oembed` with that video's ID, to read the video's
+original title rather than the translation YouTube shows for your locale.
+Filtering on the translated title would report the language of your interface
+instead of the language of the video.
 
-**Purpose:**  
-Displays real-time Chrome Web Store statistics (user count and rating) on the welcome page only.
+That request carries the video's public ID and nothing else — no identifier
+for you, no settings, no history. It goes to the same site whose page you are
+already on, which already knows you are looking at that video.
 
-**What data is shared:**  
-**NONE.** The API only retrieves publicly available extension statistics from Chrome Web Store.
+Earlier versions also fetched the extension's own Chrome Web Store rating and
+install count from Shields.io to show on the welcome page. That was removed,
+along with the `img.shields.io` host permission it required, and YouTube is
+now the only host the extension contacts.
 
-**User data:**  
-No user data is collected, processed, or transmitted to this service.
+**YuLaF does not use:**
 
-**When it runs:**  
-Only when you open the welcome page. Does not run during normal browsing.
-
-**If it fails:**  
-The extension functions normally without displaying these statistics.
-
-**Privacy:**  
-Shields.io does not track users or collect personal information.  
-[Learn more about Shields.io privacy](https://shields.io/)
-
----
-
-### What YuLaF does NOT use:
-
-❌ Google Analytics or any analytics service  
-❌ Advertising services or ad networks  
-❌ Remote code execution  
-❌ User tracking or profiling services  
-❌ Social media integrations  
-❌ Third-party cookies  
-❌ External APIs for language detection (uses Chrome's built-in API)  
+- Analytics services (Google Analytics, etc.)
+- Advertising services
+- Remote code execution
+- User tracking or profiling services
 
 ---
 
-## 6. Chrome Web Store Data
+## 6. Language Detection
 
-The extension retrieves **publicly available statistics** about itself from Chrome Web Store via Shields.io API:
-
-- Total user count (number of installs)
-- Average user rating
-
-### Important clarifications:
-
-✅ **Public data** - Already available on the Chrome Web Store listing  
-✅ **Not linked to individual users** - Aggregate statistics only  
-✅ **Displayed only on welcome page** - For informational purposes  
-✅ **Optional** - If the API fails, the extension works normally  
-✅ **No user tracking** - Does not identify or track individual users  
+Language detection runs entirely in the browser. YuLaF ships a language model
+(fastText's lid.176) inside the extension, and asks it, with Chrome's built-in
+`chrome.i18n.detectLanguage` as a second opinion, what language a title is in.
+Titles, channel names and comments are passed to them in memory and never leave
+your device; no text is sent
+anywhere, including in the oEmbed request described above, which sends only a
+video ID.
 
 ---
 
-## 7. How Language Detection Works
+## 7. Children's Privacy
 
-YuLaF uses **Chrome's built-in language detection API** (`chrome.i18n.detectLanguage`):
-
-1. Reads video title or channel name from the YouTube page
-2. Sends text to Chrome's **local** language detection engine
-3. Chrome returns detected language **locally on your device**
-4. YuLaF compares it with your selected languages
-5. Shows or hides the video based on match
-
-**Important:**  
-- All processing happens **on your device**
-- Text is NOT sent to external servers
-- Results are cached temporarily for performance
-- Cache is cleared when you close the browser
+YuLaF does not knowingly collect data from children under the age of 13.  
+Since no user data is collected, the extension is safe for users of all ages.
 
 ---
 
-## 8. Children's Privacy
+## 8. Policy Updates
 
-YuLaF does **not** knowingly collect data from children under the age of 13.
+This privacy policy may be updated if extension functionality or legal requirements change.  
+Any updates will be reflected by a revised effective date at the top of this document.
 
-Since **no user data is collected at all**, the extension is safe for users of all ages.
+Users will be notified of significant changes through:
 
-**Parents:**  
-You can review this privacy policy to understand exactly what YuLaF does and does not do with data.
+- Extension update notes
+- Chrome Web Store listing updates
 
 ---
 
-## 9. Data Security
+## 9. Contact
+
+For questions or concerns regarding this privacy policy:
+
+- **Chrome Web Store Support**: Use the "Support" tab on the extension listing
+
+---
+
+## 10. Data Security
 
 YuLaF implements security best practices:
 
-✅ **Local-only processing** - All language detection occurs locally using Chrome's built-in APIs  
-✅ **No external servers** - We don't have servers, so there's nothing to breach  
-✅ **Secure storage** - Settings stored using Chrome's official Storage API with built-in encryption  
-✅ **Minimal network requests** - Limited to YouTube.com and Shields.io API only  
-✅ **No code injection** - Extension does not inject malicious code  
-✅ **Regular updates** - We maintain the extension to address any security issues  
+- All language detection occurs locally, on your device
+- No external servers process user data
+- Settings are stored securely using Chrome's official Storage API
+- Network requests go only to youtube.com, and carry only public video IDs
 
 ---
 
-## 10. User Rights
+## 11. User Rights
 
-You have full control over your data:
+Users have full control over their data:
 
-| Right | How to Exercise It |
-|-------|-------------------|
-| **Access** | View your settings anytime through the extension popup or Advanced Settings page |
-| **Modify** | Change language preferences and filter settings instantly - changes apply immediately |
-| **Delete** | Uninstalling the extension removes all stored data automatically |
-| **Export** | Settings are stored locally - you can view them in Chrome DevTools if needed |
-| **Opt-out** | Disable the extension at any time without any data retention |
-
-**No account deletion needed** - We don't have user accounts!
+- **Access**: View your settings at any time through the extension popup
+- **Modify**: Change language preferences and filter settings instantly
+- **Delete**: Uninstalling the extension removes all stored data
+- **Opt-out**: Disable the extension at any time without data retention
 
 ---
 
-## 11. Policy Updates
+## 12. Intellectual Property
 
-This privacy policy may be updated if:
-
-- Extension functionality changes
-- Legal requirements change
-- User feedback suggests improvements
-
-### How we notify you of changes:
-
-✅ Updated "Effective Date" at the top of this document  
-✅ Changelog in the [GitHub repository](https://github.com/vakkaskarakurt/YuLaF-Privacy)  
-✅ Chrome Web Store update notes (for major changes)  
-✅ In-extension notification (for significant privacy-related changes)  
-
-**We will never reduce your privacy protections without clear notification.**
-
----
-
-## 12. International Compliance
-
-YuLaF respects privacy laws worldwide:
-
-- **GDPR** (European Union) - Full compliance through zero data collection
-- **CCPA** (California) - No personal data sold or shared
-- **KVKK** (Turkey) - Turkish data protection law compliance
-- **Other regions** - We follow global privacy best practices
-
-**Since we don't collect personal data, most privacy regulations don't apply, but we still exceed their requirements.**
-
----
-
-## 13. Cookies and Tracking
-
-**YuLaF does NOT use:**
-
-❌ Cookies  
-❌ Tracking pixels  
-❌ Browser fingerprinting  
-❌ Session tracking  
-❌ Cross-site tracking  
-❌ Behavioral tracking  
-
-**The extension sets NO cookies and does NO tracking whatsoever.**
-
----
-
-## 14. Contact & Reporting
-
-### For privacy questions or concerns:
-
-**GitHub Issues** (Recommended):  
-[Open a Privacy Issue](https://github.com/vakkaskarakurt/YuLaF-Privacy/issues)
-
-**Chrome Web Store Support:**  
-Use the support tab on the [extension listing](https://chromewebstore.google.com/detail/yulaf-youtube-language-fi/ejfoldoabjeidjdddhomeaojicaemdpm)
-
-### To report a privacy violation:
-
-If you believe YuLaF is violating this privacy policy:
-
-1. Open a detailed issue on this repository
-2. Include specific information about the alleged violation
-3. We will investigate and respond within **48 hours**
-
----
-
-## 15. Transparency Commitment
-
-We believe in **radical transparency**:
-
-✅ This privacy policy is **public** on GitHub  
-✅ Available for anyone to review, anytime  
-✅ Versioned and tracked - you can see all changes  
-✅ Community can ask questions or request clarifications  
-✅ We respond to privacy concerns promptly  
-
----
-
-## 16. Legal Basis for Processing (GDPR)
-
-Under GDPR, we don't process personal data, but if we did, the legal basis would be:
-
-- **Consent** - You install the extension voluntarily
-- **Legitimate Interest** - Providing the filtering service you requested
-- **Contract** - Terms of use when you install from Chrome Web Store
-
-**However, since no personal data is processed, these legal bases are not actively used.**
-
----
-
-## 17. Your Rights Under GDPR (If Applicable)
-
-Even though we don't collect personal data, here are your rights:
-
-| Right | Status |
-|-------|--------|
-| Right to Access | Settings visible in extension |
-| Right to Rectification | Change settings anytime |
-| Right to Erasure | Uninstall extension |
-| Right to Restrict Processing | Disable extension |
-| Right to Data Portability | Settings stored locally |
-| Right to Object | Disable/uninstall extension |
-| Right to Withdraw Consent | Uninstall extension |
-
----
-
-## 18. Intellectual Property
-
-YuLaF is proprietary software.
-
-**This privacy policy** is provided under Creative Commons CC0 1.0 Universal license (public domain).
-
-**The extension code** is proprietary - see Chrome Web Store listing for terms of use.
-
----
-
-## 19. Disclaimer
-
-This privacy policy applies to **YuLaF - YouTube Language Filter** Chrome extension only.
-
-**Not responsible for:**
-- YouTube's privacy practices
-- Chrome browser's privacy practices
-- Third-party websites linked from the extension
-
-Please review their respective privacy policies.
-
----
-
-## 20. Questions We Answer
-
-**Q: Do you sell my data?**  
-A: We don't have your data to sell!
-
-**Q: Do you share data with advertisers?**  
-A: No. We don't use advertising and have no data to share.
-
-**Q: Can law enforcement request my data?**  
-A: We don't have user data to provide. The extension works entirely locally.
-
-**Q: What happens if you get acquired?**  
-A: Privacy protections remain. The extension architecture makes data collection impossible without a complete rewrite.
-
-**Q: How can I verify your claims?**  
-A: Check Chrome DevTools Network tab - you'll see we make no tracking requests.
+YuLaF is proprietary software. All rights reserved.  
+See the [LICENSE](LICENSE) file for terms of use.
 
 ---
 
 **YuLaF is committed to user privacy, transparency, and local-only processing.**
 
-**We believe privacy is a fundamental right, not a feature.**
-
----
-
-**Last Updated:** December 25, 2025
-
-**Version:** 1.0
-
-**Maintained by:** Vakkas Karakurt & Emrah Fidan
-
-© 2025 YuLaF. All rights reserved.
-
-[⬆ Back to top](#privacy-policy-for-yulaf--youtube-language-filter)
+**Last Updated:** December 16, 2026
